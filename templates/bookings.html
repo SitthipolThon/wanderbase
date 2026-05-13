@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Bookings — WanderBase{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-left">
+    <div class="page-eyebrow">People</div>
+    <h1>Bookings</h1>
+  </div>
+  <a href="/bookings/add" class="btn btn-primary">+ New Booking</a>
+</div>
+<div class="card">
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th>#</th><th>Traveler</th><th>Tour</th><th>Departs</th><th>Pax</th><th>Total</th><th>Status</th><th>Rating</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td class="td-mono">#{{ b.Booking_ID }}</td>
+          <td>
+            <div class="td-primary">{{ b.Full_Name }}</div>
+            <div style="font-size:0.7rem;color:var(--muted)">{{ b.Nationality }}</div>
+          </td>
+          <td>
+            <div style="font-weight:500;font-size:0.82rem">{{ b.tour_title }}</div>
+            <div style="font-size:0.7rem;color:var(--muted)">{{ b.dest_name }}, {{ b.Country }}</div>
+          </td>
+          <td class="td-mono">{{ b.Departure_Date }}</td>
+          <td style="text-align:center">{{ b.Pax_Count }}</td>
+          <td style="font-weight:500;color:var(--terracotta)">${{ "{:,.0f}".format(b.total_cost) }}</td>
+          <td>
+            {% set s=b.Status|lower %}
+            <span class="badge b-{{ s }}">{{ b.Status }}</span>
+          </td>
+          <td>
+            {% if b.Rating %}
+            <span class="stars">{{ '★' * b.Rating }}{{ '☆' * (5-b.Rating) }}</span>
+            {% else %}
+            <span style="color:var(--line);font-size:0.75rem">—</span>
+            {% endif %}
+          </td>
+          <td class="td-actions">
+            <a href="/bookings/edit/{{ b.Booking_ID }}" class="btn btn-ghost btn-sm">Edit</a>
+            <form action="/bookings/delete/{{ b.Booking_ID }}" method="post" style="display:inline"
+                  onsubmit="return confirm('Cancel booking #{{ b.Booking_ID }}?')">
+              <button class="btn btn-danger btn-sm">Del</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

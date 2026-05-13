@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ 'New' if action=='add' else 'Edit' }} Booking — WanderBase{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-left">
+    <div class="page-eyebrow">People</div>
+    <h1>{{ 'New Booking' if action=='add' else 'Edit Booking' }}</h1>
+  </div>
+  <a href="/bookings" class="btn btn-ghost">← Back</a>
+</div>
+<div class="card" style="max-width:620px">
+  <div class="card-body">
+    <form method="post">
+      <div class="form-grid form-2col">
+        <div class="form-group">
+          <label>Traveler *</label>
+          <select name="traveler_id" required>
+            <option value="">— Select Traveler —</option>
+            {% for t in travelers %}
+            <option value="{{ t.Traveler_ID }}"
+              {{ 'selected' if bk and bk.Traveler_ID==t.Traveler_ID else '' }}>
+              {{ t.Full_Name }} · {{ t.Nationality }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tour *</label>
+          <select name="tour_id" required>
+            <option value="">— Select Tour —</option>
+            {% for t in tours %}
+            <option value="{{ t.Tour_ID }}"
+              {{ 'selected' if bk and bk.Tour_ID==t.Tour_ID else '' }}>
+              {{ t.Title }} — {{ t.Name }} (${{ "{:,.0f}".format(t.Price_Per_Pax) }}/pax)
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Departure Date *</label>
+          <input name="departure_date" type="date" required
+                 value="{{ bk.Departure_Date if bk else '' }}">
+        </div>
+        <div class="form-group">
+          <label>Pax Count *</label>
+          <input name="pax_count" type="number" min="1" required
+                 value="{{ bk.Pax_Count if bk else 1 }}">
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select name="status">
+            {% for s in ['Confirmed','Completed','Cancelled'] %}
+            <option value="{{ s }}" {{ 'selected' if bk and bk.Status==s else ('selected' if not bk and s=='Confirmed' else '') }}>{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Special Request</label>
+          <textarea name="special_request" placeholder="Dietary requirements, accessibility needs, etc.">{{ bk.Special_Request if bk and bk.Special_Request else '' }}</textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{{ 'Confirm Booking' if action=='add' else 'Save Changes' }}</button>
+        <a href="/bookings" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

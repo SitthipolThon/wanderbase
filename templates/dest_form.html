@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Add' if action=='add' else 'Edit' }} Destination — WanderBase{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-left">
+    <div class="page-eyebrow">Atlas</div>
+    <h1>{{ 'Add Destination' if action=='add' else 'Edit Destination' }}</h1>
+  </div>
+  <a href="/destinations" class="btn btn-ghost">← Back</a>
+</div>
+<div class="card" style="max-width:680px">
+  <div class="card-body">
+    <form method="post">
+      <div class="form-grid form-2col">
+        <div class="form-group">
+          <label>Destination Name *</label>
+          <input name="name" required value="{{ dest.Name if dest else '' }}" placeholder="e.g. Kyoto">
+        </div>
+        <div class="form-group">
+          <label>Country *</label>
+          <input name="country" required value="{{ dest.Country if dest else '' }}" placeholder="e.g. Japan">
+        </div>
+        <div class="form-group">
+          <label>Region *</label>
+          <select name="region" required>
+            {% for r in ['East Asia','Southeast Asia','South Asia','West Asia','Mediterranean',
+                         'Nordic','North Africa','Sub-Saharan Africa','Eastern Europe',
+                         'Western Europe','North America','South America','Caribbean','Oceania'] %}
+            <option value="{{ r }}" {{ 'selected' if dest and dest.Region==r else '' }}>{{ r }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Climate *</label>
+          <select name="climate" required>
+            {% for c in ['Tropical','Temperate','Mediterranean','Semi-arid','Arid','Oceanic','Subarctic','Alpine'] %}
+            <option value="{{ c }}" {{ 'selected' if dest and dest.Climate==c else '' }}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="form-grid" style="margin-top:1.25rem">
+        <div class="form-group">
+          <label>Description</label>
+          <textarea name="description" placeholder="Brief description of the destination…">{{ dest.Description if dest else '' }}</textarea>
+        </div>
+        <div class="form-group">
+          <label>Best Season to Visit</label>
+          <input name="best_season" value="{{ dest.Best_Season if dest else '' }}" placeholder="e.g. Spring / Autumn">
+        </div>
+      </div>
+      <div class="form-grid form-2col" style="margin-top:1.25rem">
+        <div class="form-group">
+          <label>Latitude</label>
+          <input name="latitude" type="number" step="0.0001" value="{{ dest.Latitude if dest else '' }}" placeholder="35.0116">
+        </div>
+        <div class="form-group">
+          <label>Longitude</label>
+          <input name="longitude" type="number" step="0.0001" value="{{ dest.Longitude if dest else '' }}" placeholder="135.7681">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{{ 'Add to Atlas' if action=='add' else 'Save Changes' }}</button>
+        <a href="/destinations" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

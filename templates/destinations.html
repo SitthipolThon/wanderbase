@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Destinations — WanderBase{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-left">
+    <div class="page-eyebrow">Atlas</div>
+    <h1>Destinations</h1>
+  </div>
+  <a href="/destinations/add" class="btn btn-primary">+ Add Destination</a>
+</div>
+
+<div class="dest-grid">
+{% for d in destinations %}
+<div class="dest-card">
+  <div class="dest-map-area">
+    {% set icons = {'East Asia':'🗾','Mediterranean':'🌊','South America':'🏔','North Africa':'🏜','Oceania':'🌿','Southeast Asia':'🌴','Nordic':'❄️','Caribbean':'⛵','West Asia':'🪔'} %}
+    <span style="position:relative;z-index:1;font-size:2rem">{{ icons.get(d.Region, '✦') }}</span>
+  </div>
+  <div class="dest-card-body">
+    <div class="dest-name">{{ d.Name }}</div>
+    <div class="dest-meta">{{ d.Country }} &nbsp;·&nbsp; <span class="region">{{ d.Region }}</span></div>
+    <div><span class="dest-climate">{{ d.Climate }}</span></div>
+    {% if d.Description %}
+    <div style="font-size:0.78rem;color:var(--muted);margin-top:0.6rem;line-height:1.5">
+      {{ d.Description[:90] }}{% if d.Description|length > 90 %}…{% endif %}
+    </div>
+    {% endif %}
+    {% if d.Best_Season %}
+    <div style="font-size:0.7rem;margin-top:0.5rem;color:var(--sand)">
+      ✦ Best: {{ d.Best_Season }}
+    </div>
+    {% endif %}
+    {% if d.Latitude %}
+    <div class="coord" style="margin-top:0.4rem">
+      {{ "%.4f"|format(d.Latitude) }}, {{ "%.4f"|format(d.Longitude) }}
+    </div>
+    {% endif %}
+    <div style="margin-top:0.5rem;font-size:0.7rem;color:var(--muted)">
+      {{ d.tour_count }} tour{{ 's' if d.tour_count != 1 else '' }}
+    </div>
+  </div>
+  <div class="dest-actions">
+    <a href="/destinations/edit/{{ d.Destination_ID }}" class="btn btn-ghost btn-sm">Edit</a>
+    <form action="/destinations/delete/{{ d.Destination_ID }}" method="post" style="display:inline"
+          onsubmit="return confirm('Remove {{ d.Name }} from the atlas?')">
+      <button class="btn btn-danger btn-sm">Remove</button>
+    </form>
+  </div>
+</div>
+{% endfor %}
+</div>
+{% endblock %}

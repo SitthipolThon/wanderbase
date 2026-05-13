@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — WanderBase{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-left">
+    <div class="page-eyebrow">Overview</div>
+    <h1>Mission Control</h1>
+  </div>
+  <span class="coord">{{ 'live' }}</span>
+</div>
+
+<div class="stats-row">
+  <div class="stat">
+    <div class="stat-label">Revenue (Completed)</div>
+    <div class="stat-value">${{ "{:,.0f}".format(stats.total_revenue) }}</div>
+    <div class="stat-sub">from completed tours</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Active Bookings</div>
+    <div class="stat-value">{{ stats.confirmed }}</div>
+    <div class="stat-sub">trips confirmed</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Destinations</div>
+    <div class="stat-value">{{ stats.destinations }}</div>
+    <div class="stat-sub">in the atlas</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Avg Rating</div>
+    <div class="stat-value">{{ stats.avg_rating }}</div>
+    <div class="stat-sub">traveler score</div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1.6fr 1fr;gap:1.25rem">
+
+  <!-- Recent Bookings -->
+  <div class="card">
+    <div class="card-body" style="padding-bottom:0">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <div class="card-title" style="margin:0">Recent Bookings</div>
+        <a href="/bookings/add" class="btn btn-primary btn-sm">+ New</a>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>Traveler</th><th>Tour</th><th>Departs</th><th>Pax</th><th>Status</th>
+        </tr></thead>
+        <tbody>
+          {% for b in recent_bookings %}
+          <tr>
+            <td>
+              <div class="td-primary">{{ b.Full_Name }}</div>
+              <div style="font-size:0.7rem;color:var(--muted)">{{ b.Nationality }}</div>
+            </td>
+            <td>
+              <div style="font-weight:500;font-size:0.82rem">{{ b.tour_title }}</div>
+              <div style="font-size:0.7rem;color:var(--muted)">{{ b.dest }} · {{ b.Country }}</div>
+            </td>
+            <td class="td-mono">{{ b.Departure_Date }}</td>
+            <td style="text-align:center">{{ b.Pax_Count }}</td>
+            <td>
+              {% set s = b.Status|lower %}
+              <span class="badge b-{{ s }}">{{ b.Status }}</span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:0.75rem 1rem;border-top:1px solid var(--paper3)">
+      <a href="/bookings" style="font-size:0.75rem;color:var(--terracotta);text-decoration:none">View all bookings →</a>
+    </div>
+  </div>
+
+  <!-- Top Tours -->
+  <div class="card">
+    <div class="card-body">
+      <div class="card-title">Popular Routes</div>
+      {% for t in top_tours %}
+      <div style="display:flex;justify-content:space-between;align-items:center;
+                  padding:0.65rem 0;border-bottom:1px solid var(--paper3);
+                  {% if loop.last %}border:none{% endif %}">
+        <div>
+          <div style="font-size:0.83rem;font-weight:500;color:var(--ink)">{{ t.Title }}</div>
+          <div style="font-size:0.7rem;color:var(--muted)">{{ t.Name }} · {{ t.Country }}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;margin-left:1rem">
+          <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--terracotta)">
+            {{ t.trips }}
+          </div>
+          <div style="font-size:0.65rem;color:var(--muted)">bookings</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}

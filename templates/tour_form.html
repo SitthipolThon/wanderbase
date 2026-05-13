@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Add' if action=='add' else 'Edit' }} Tour — WanderBase{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-left">
+    <div class="page-eyebrow">Atlas</div>
+    <h1>{{ 'Add Tour Route' if action=='add' else 'Edit Tour' }}</h1>
+  </div>
+  <a href="/tours" class="btn btn-ghost">← Back</a>
+</div>
+<div class="card" style="max-width:680px">
+  <div class="card-body">
+    <form method="post">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Tour Title *</label>
+          <input name="title" required value="{{ tour.Title if tour else '' }}" placeholder="e.g. Sakura & Temples Trail">
+        </div>
+      </div>
+      <div class="form-grid form-2col" style="margin-top:1.25rem">
+        <div class="form-group">
+          <label>Destination *</label>
+          <select name="destination_id" required>
+            <option value="">— Select —</option>
+            {% for d in dests %}
+            <option value="{{ d.Destination_ID }}"
+              {{ 'selected' if tour and tour.Destination_ID==d.Destination_ID else '' }}>
+              {{ d.Name }}, {{ d.Country }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select name="category" required>
+            {% for c in ['Adventure','Cultural','Leisure','Eco','Nature','Luxury'] %}
+            <option value="{{ c }}" {{ 'selected' if tour and tour.Category==c else '' }}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Duration (Days) *</label>
+          <input name="duration" type="number" min="1" required value="{{ tour.Duration_Days if tour else '' }}">
+        </div>
+        <div class="form-group">
+          <label>Price per Pax (USD) *</label>
+          <input name="price" type="number" step="0.01" min="0" required value="{{ tour.Price_Per_Pax if tour else '' }}">
+        </div>
+        <div class="form-group">
+          <label>Max Capacity *</label>
+          <input name="capacity" type="number" min="1" required value="{{ tour.Max_Capacity if tour else '' }}">
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select name="status">
+            <option value="Active" {{ 'selected' if not tour or tour.Status=='Active' else '' }}>Active</option>
+            <option value="Inactive" {{ 'selected' if tour and tour.Status=='Inactive' else '' }}>Inactive</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{{ 'Add Tour' if action=='add' else 'Save Changes' }}</button>
+        <a href="/tours" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

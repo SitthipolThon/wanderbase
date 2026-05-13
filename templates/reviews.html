@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Reviews — WanderBase{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-left">
+    <div class="page-eyebrow">People</div>
+    <h1>Traveler Reviews</h1>
+  </div>
+  <a href="/reviews/add" class="btn btn-primary">+ Add Review</a>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem">
+  {% for r in reviews %}
+  <div class="card">
+    <div class="card-body">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-weight:500;color:var(--ink)">{{ r.Full_Name }}</div>
+          <div style="font-size:0.72rem;color:var(--muted)">{{ r.Nationality }}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="stars" style="font-size:1rem">{{ '★' * r.Rating }}{{ '☆' * (5-r.Rating) }}</div>
+          <div class="td-mono" style="font-size:0.65rem;color:var(--sand)">{{ r.Review_Date }}</div>
+        </div>
+      </div>
+      <div style="margin:0.75rem 0;padding:0.75rem;background:var(--sand-pale);border-radius:4px;
+                  font-style:italic;font-size:0.83rem;color:var(--ink2);line-height:1.55;border-left:2px solid var(--sand)">
+        "{{ r.Comment or 'No comment provided.' }}"
+      </div>
+      <div style="font-size:0.75rem">
+        <span style="font-weight:500">{{ r.tour_title }}</span>
+        <span style="color:var(--muted)"> · {{ r.dest_name }}, {{ r.Country }}</span>
+      </div>
+      <div style="font-size:0.7rem;color:var(--muted);margin-top:0.2rem">
+        Departed {{ r.Departure_Date }}
+      </div>
+    </div>
+    <div style="display:flex;gap:0.4rem;padding:0.6rem 1rem;border-top:1px solid var(--paper3);background:var(--paper)">
+      <a href="/reviews/edit/{{ r.Review_ID }}" class="btn btn-ghost btn-sm">Edit</a>
+      <form action="/reviews/delete/{{ r.Review_ID }}" method="post" style="display:inline"
+            onsubmit="return confirm('Delete this review?')">
+        <button class="btn btn-danger btn-sm">Delete</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

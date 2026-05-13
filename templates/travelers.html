@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Travelers — WanderBase{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-left">
+    <div class="page-eyebrow">People</div>
+    <h1>Traveler Registry</h1>
+  </div>
+  <a href="/travelers/add" class="btn btn-primary">+ Register Traveler</a>
+</div>
+<div class="card">
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th>Name</th><th>Nationality</th><th>Passport No.</th><th>Email</th><th>Phone</th><th>Trips</th><th>Joined</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+        {% for t in travelers %}
+        <tr>
+          <td class="td-primary">{{ t.Full_Name }}</td>
+          <td>{{ t.Nationality }}</td>
+          <td class="td-mono">{{ t.Passport_No }}</td>
+          <td style="font-size:0.78rem;color:var(--muted)">{{ t.Email or '—' }}</td>
+          <td class="td-mono" style="font-size:0.75rem">{{ t.Phone or '—' }}</td>
+          <td style="text-align:center;font-weight:500">{{ t.trip_count }}</td>
+          <td class="td-mono">{{ t.Joined_Date }}</td>
+          <td class="td-actions">
+            <a href="/travelers/edit/{{ t.Traveler_ID }}" class="btn btn-ghost btn-sm">Edit</a>
+            <form action="/travelers/delete/{{ t.Traveler_ID }}" method="post" style="display:inline"
+                  onsubmit="return confirm('Remove {{ t.Full_Name }}?')">
+              <button class="btn btn-danger btn-sm">Del</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

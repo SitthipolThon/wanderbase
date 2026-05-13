@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Register' if action=='add' else 'Edit' }} Traveler — WanderBase{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-left">
+    <div class="page-eyebrow">People</div>
+    <h1>{{ 'Register Traveler' if action=='add' else 'Edit Traveler' }}</h1>
+  </div>
+  <a href="/travelers" class="btn btn-ghost">← Back</a>
+</div>
+<div class="card" style="max-width:620px">
+  <div class="card-body">
+    <form method="post">
+      <div class="form-grid form-2col">
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Full Name *</label>
+          <input name="full_name" required value="{{ trav.Full_Name if trav else '' }}" placeholder="As on passport">
+        </div>
+        <div class="form-group">
+          <label>Passport Number *</label>
+          <input name="passport_no" required value="{{ trav.Passport_No if trav else '' }}" placeholder="XX-0000000">
+        </div>
+        <div class="form-group">
+          <label>Nationality *</label>
+          <input name="nationality" required value="{{ trav.Nationality if trav else '' }}" placeholder="e.g. American">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input name="email" type="email" value="{{ trav.Email if trav else '' }}">
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input name="phone" value="{{ trav.Phone if trav else '' }}" placeholder="+1-555-0000">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{{ 'Register' if action=='add' else 'Save Changes' }}</button>
+        <a href="/travelers" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

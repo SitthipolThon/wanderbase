@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Tours — WanderBase{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-left">
+    <div class="page-eyebrow">Atlas</div>
+    <h1>Tour Routes</h1>
+  </div>
+  <a href="/tours/add" class="btn btn-primary">+ Add Tour</a>
+</div>
+<div class="card">
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th>Title</th><th>Destination</th><th>Category</th><th>Duration</th><th>Price / Pax</th><th>Capacity</th><th>Bookings</th><th>Status</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+        {% for t in tours %}
+        <tr>
+          <td class="td-primary">{{ t.Title }}</td>
+          <td>
+            <div style="font-weight:500;font-size:0.82rem">{{ t.dest_name }}</div>
+            <div style="font-size:0.7rem;color:var(--muted)">{{ t.Country }}</div>
+          </td>
+          <td>
+            {% set cat = t.Category|lower %}
+            <span class="badge b-{{ cat }}">{{ t.Category }}</span>
+          </td>
+          <td class="td-mono">{{ t.Duration_Days }}d</td>
+          <td style="font-weight:500;color:var(--terracotta)">${{ "{:,.0f}".format(t.Price_Per_Pax) }}</td>
+          <td class="td-mono">{{ t.Max_Capacity }}</td>
+          <td class="td-mono">{{ t.booking_count }}</td>
+          <td><span class="badge {{ 'b-active' if t.Status=='Active' else 'b-inactive' }}">{{ t.Status }}</span></td>
+          <td class="td-actions">
+            <a href="/tours/edit/{{ t.Tour_ID }}" class="btn btn-ghost btn-sm">Edit</a>
+            <form action="/tours/delete/{{ t.Tour_ID }}" method="post" style="display:inline"
+                  onsubmit="return confirm('Remove this tour?')">
+              <button class="btn btn-danger btn-sm">Del</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

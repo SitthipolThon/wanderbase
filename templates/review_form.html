@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Add' if action=='add' else 'Edit' }} Review — WanderBase{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-left">
+    <div class="page-eyebrow">People</div>
+    <h1>{{ 'Add Review' if action=='add' else 'Edit Review' }}</h1>
+  </div>
+  <a href="/reviews" class="btn btn-ghost">← Back</a>
+</div>
+<div class="card" style="max-width:560px">
+  <div class="card-body">
+    <form method="post">
+      {% if action=='add' %}
+      <div class="form-group">
+        <label>Booking (Completed trips without review) *</label>
+        <select name="booking_id" required>
+          <option value="">— Select Booking —</option>
+          {% for b in bookings %}
+          <option value="{{ b.Booking_ID }}">#{{ b.Booking_ID }} · {{ b.Full_Name }} → {{ b.Title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% else %}
+      <div style="background:var(--sand-pale);padding:0.75rem 1rem;border-radius:4px;margin-bottom:1.25rem;font-size:0.83rem">
+        <strong>{{ rev.Full_Name }}</strong> — {{ rev.Title }}
+      </div>
+      {% endif %}
+      <div class="form-group">
+        <label>Rating *</label>
+        <select name="rating" required>
+          {% for i in [5,4,3,2,1] %}
+          <option value="{{ i }}" {{ 'selected' if rev and rev.Rating==i else ('selected' if not rev and i==5 else '') }}>
+            {{ '★'*i }}{{ '☆'*(5-i) }} — {% set labels={5:'Exceptional',4:'Very Good',3:'Good',2:'Fair',1:'Poor'} %}{{ labels[i] }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Comment</label>
+        <textarea name="comment" placeholder="Share your travel experience…">{{ rev.Comment if rev and rev.Comment else '' }}</textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{{ 'Post Review' if action=='add' else 'Save Changes' }}</button>
+        <a href="/reviews" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

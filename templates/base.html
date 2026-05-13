@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}WanderBase{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:      #1C1A17;
+  --ink2:     #2E2B26;
+  --paper:    #F4F0E8;
+  --paper2:   #EDE8DC;
+  --paper3:   #E4DDD0;
+  --terracotta: #C4622D;
+  --terra2:   #E07A4A;
+  --terra-pale:#F5DDD0;
+  --teal:     #2A6B72;
+  --teal-pale:#D0E8EB;
+  --sand:     #B8A98A;
+  --sand-pale:#F0EBE0;
+  --muted:    #7A7060;
+  --line:     #D8D0C0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  min-height:100vh;
+  /* subtle paper grain */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* ─── SIDEBAR NAV ──────────────────────────────────────────────── */
+.layout{display:flex;min-height:100vh}
+.sidebar{
+  width:220px;min-width:220px;
+  background:var(--ink);
+  color:var(--paper);
+  display:flex;flex-direction:column;
+  position:sticky;top:0;height:100vh;
+  overflow:hidden;
+}
+.sidebar-top{
+  padding:2rem 1.5rem 1.5rem;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.brand{
+  font-family:'Playfair Display',serif;
+  font-size:1.35rem;font-weight:700;
+  color:#fff;letter-spacing:0.02em;
+  line-height:1.1;
+  display:block;text-decoration:none;
+}
+.brand-sub{
+  font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--sand);margin-top:0.3rem;display:block;
+}
+.sidebar-nav{padding:1rem 0;flex:1}
+.nav-section{
+  font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);padding:1rem 1.5rem 0.4rem;
+}
+.nav-link{
+  display:flex;align-items:center;gap:0.75rem;
+  padding:0.6rem 1.5rem;
+  color:rgba(255,255,255,0.55);font-size:0.85rem;
+  text-decoration:none;transition:all 0.18s;
+  border-left:2px solid transparent;
+}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,0.05);}
+.nav-link.active{
+  color:#fff;border-left-color:var(--terracotta);
+  background:rgba(196,98,45,0.12);
+}
+.nav-icon{font-size:1rem;width:18px;text-align:center;flex-shrink:0}
+.sidebar-footer{
+  padding:1rem 1.5rem;border-top:1px solid rgba(255,255,255,0.07);
+  font-size:0.7rem;color:rgba(255,255,255,0.25);letter-spacing:0.05em;
+}
+
+/* ─── MAIN CONTENT ─────────────────────────────────────────────── */
+.content{flex:1;min-width:0;padding:2.5rem 3rem;max-width:1100px}
+
+/* ─── PAGE HEADER ──────────────────────────────────────────────── */
+.page-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:2rem;padding-bottom:1.25rem;
+  border-bottom:1px solid var(--line);
+}
+.page-head-left{}
+.page-eyebrow{
+  font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--terracotta);margin-bottom:0.3rem;
+}
+.page-head h1{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:700;color:var(--ink);
+  line-height:1.1;
+}
+
+/* ─── BUTTONS ──────────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  padding:0.55rem 1.25rem;border-radius:3px;border:none;
+  cursor:pointer;font-family:'DM Sans',sans-serif;
+  font-size:0.82rem;font-weight:500;letter-spacing:0.04em;
+  text-decoration:none;transition:all 0.18s;
+}
+.btn-primary{background:var(--terracotta);color:#fff;}
+.btn-primary:hover{background:#B5571F;}
+.btn-ghost{background:transparent;color:var(--ink2);border:1px solid var(--line);}
+.btn-ghost:hover{background:var(--paper2);border-color:var(--sand);}
+.btn-teal{background:var(--teal);color:#fff;}
+.btn-teal:hover{background:#225A61;}
+.btn-danger{background:transparent;color:#B54040;border:1px solid #DFC0C0;}
+.btn-danger:hover{background:#F9EDED;border-color:#B54040;}
+.btn-sm{padding:0.3rem 0.8rem;font-size:0.75rem;}
+
+/* ─── CARDS ────────────────────────────────────────────────────── */
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:6px;
+  overflow:hidden;
+}
+.card-body{padding:1.5rem}
+.card-title{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:700;color:var(--ink2);
+  margin-bottom:1rem;
+}
+
+/* ─── STATS ROW ────────────────────────────────────────────────── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:6px;
+  padding:1.25rem 1.5rem;position:relative;overflow:hidden;
+}
+.stat::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--terracotta);
+}
+.stat-label{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+.stat-value{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:700;color:var(--ink);margin-top:0.2rem;
+}
+.stat-sub{font-size:0.7rem;color:var(--sand);margin-top:0.15rem}
+
+/* ─── TABLE ────────────────────────────────────────────────────── */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:0.83rem}
+thead th{
+  background:var(--paper2);color:var(--muted);
+  font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.7rem 1rem;text-align:left;font-weight:500;
+  border-bottom:1px solid var(--line);
+}
+tbody tr{border-bottom:1px solid var(--paper3);transition:background 0.12s}
+tbody tr:hover{background:var(--sand-pale)}
+tbody td{padding:0.85rem 1rem;color:var(--ink2);vertical-align:middle}
+.td-primary{font-weight:500;color:var(--ink)}
+.td-mono{font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--muted)}
+.td-actions{display:flex;gap:0.4rem;align-items:center}
+
+/* ─── BADGES ───────────────────────────────────────────────────── */
+.badge{
+  display:inline-block;padding:0.2rem 0.65rem;
+  border-radius:20px;font-size:0.65rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;
+}
+.b-confirmed {background:#D6F0DA;color:#2A7A3B}
+.b-completed {background:#DDE8F5;color:#1E5799}
+.b-cancelled {background:#F5DDD8;color:#A33A2A}
+.b-active    {background:#D8F0EC;color:#1A6B60}
+.b-inactive  {background:var(--paper3);color:var(--muted)}
+.b-adventure {background:#FDE8D8;color:#B5511A}
+.b-cultural  {background:#E8DEFF;color:#5A3FA0}
+.b-leisure   {background:#D8EDFF;color:#1A5B99}
+.b-eco       {background:#D8F0DA;color:#2A6B3A}
+.b-nature    {background:#DDF5E8;color:#1A6B45}
+.b-luxury    {background:#FFF0D0;color:#8B6A10}
+.stars{color:var(--terracotta);letter-spacing:0.05em}
+
+/* ─── FORMS ────────────────────────────────────────────────────── */
+.form-grid{display:grid;gap:1.25rem}
+.form-2col{grid-template-columns:1fr 1fr}
+.form-3col{grid-template-columns:1fr 1fr 1fr}
+.form-group{display:flex;flex-direction:column;gap:0.35rem}
+label{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+input,select,textarea{
+  background:var(--paper);border:1px solid var(--line);border-radius:4px;
+  color:var(--ink);padding:0.6rem 0.85rem;
+  font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:300;
+  transition:border-color 0.18s,box-shadow 0.18s;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--terracotta);
+  box-shadow:0 0 0 3px rgba(196,98,45,0.1);background:#fff;
+}
+textarea{resize:vertical;min-height:80px}
+.form-actions{display:flex;gap:0.75rem;margin-top:0.5rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+
+/* ─── FLASH ─────────────────────────────────────────────────────── */
+.flash{
+  padding:0.75rem 1.25rem;border-radius:4px;margin-bottom:1.5rem;
+  font-size:0.83rem;display:flex;align-items:center;gap:0.6rem;
+}
+.flash-success{background:#E8F5EA;border:1px solid #B0DDB8;color:#2A6B35}
+.flash-error  {background:#F9ECEC;border:1px solid #DDB0B0;color:#7A2A2A}
+
+/* ─── DESTINATION CARD GRID ────────────────────────────────────── */
+.dest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.dest-card{
+  background:#fff;border:1px solid var(--line);border-radius:6px;
+  overflow:hidden;transition:box-shadow 0.2s,transform 0.2s;
+}
+.dest-card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.1);transform:translateY(-2px)}
+.dest-map-area{
+  height:80px;
+  background:linear-gradient(135deg,var(--teal-pale),var(--terra-pale));
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;position:relative;overflow:hidden;
+}
+.dest-map-area::after{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1' fill='%232A6B72' opacity='0.3'/%3E%3C/svg%3E");
+}
+.dest-card-body{padding:1rem}
+.dest-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--ink)}
+.dest-meta{font-size:0.75rem;color:var(--muted);margin-top:0.2rem}
+.dest-climate{
+  display:inline-block;font-size:0.65rem;padding:0.15rem 0.5rem;
+  border-radius:20px;background:var(--teal-pale);color:var(--teal);
+  margin-top:0.5rem;letter-spacing:0.05em;
+}
+.dest-actions{
+  display:flex;gap:0.4rem;padding:0.75rem 1rem;
+  border-top:1px solid var(--paper3);background:var(--paper);
+}
+
+/* ─── REGION PILL ──────────────────────────────────────────────── */
+.region{
+  font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted);background:var(--paper2);
+  padding:0.15rem 0.5rem;border-radius:20px;
+}
+
+/* ─── COORD ─────────────────────────────────────────────────────── */
+.coord{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--sand)}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-top">
+    <a href="/" class="brand">WanderBase</a>
+    <span class="brand-sub">Travel Management System</span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Overview</div>
+    <a href="/"             class="nav-link {% if request.path=='/' %}active{% endif %}">
+      <span class="nav-icon">◈</span> Dashboard
+    </a>
+    <div class="nav-section">Atlas</div>
+    <a href="/destinations" class="nav-link {% if '/destinations' in request.path %}active{% endif %}">
+      <span class="nav-icon">◉</span> Destinations
+    </a>
+    <a href="/tours"        class="nav-link {% if '/tours' in request.path %}active{% endif %}">
+      <span class="nav-icon">↝</span> Tours
+    </a>
+    <div class="nav-section">People</div>
+    <a href="/travelers"    class="nav-link {% if '/travelers' in request.path %}active{% endif %}">
+      <span class="nav-icon">◻</span> Travelers
+    </a>
+    <a href="/bookings"     class="nav-link {% if '/bookings' in request.path %}active{% endif %}">
+      <span class="nav-icon">▦</span> Bookings
+    </a>
+    <a href="/reviews"      class="nav-link {% if '/reviews' in request.path %}active{% endif %}">
+      <span class="nav-icon">◇</span> Reviews
+    </a>
+  </nav>
+  <div class="sidebar-footer">CS104 · Mini Project</div>
+</aside>
+
+<!-- MAIN -->
+<main class="content">
+  {% with msgs = get_flashed_messages(with_categories=True) %}
+    {% for cat, msg in msgs %}
+      <div class="flash flash-{{ cat }}">
+        <span>{{ '✓' if cat=='success' else '!' }}</span> {{ msg }}
+      </div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+</div>
+</body>
+</html>
